@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shri Saibaba Sansthan Trust, Shirdi - Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #2b75b8;
+            color: #333;
+        }
+
+        /* HEADER */
+
+        .top-header {
+            background: linear-gradient(90deg,
+                    #d99b19,
+                    #f6d36b,
+                    #d99b19);
+            padding: 12px 28px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* LOGO */
+
+        .emblem {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid #80500d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .emblem img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* HEADER TEXT */
+
+        .header-titles {
+            flex: 1;
+            text-align: center;
+            margin-right: 68px;
+        }
+
+        .header-titles h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #382609;
+        }
+
+        .header-titles h2 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #503511;
+            margin-top: 4px;
+        }
+
+        /* GOLD STRIPE */
+
+        .accent-stripe {
+            height: 8px;
+            background: linear-gradient(90deg,
+                    #9c321c,
+                    #e3a32d,
+                    #9c321c);
+        }
+
+        /* BACKGROUND IMAGE */
+
+        .hero-section {
+            flex: 1;
+            min-height: calc(100vh - 100px);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 40px 8%;
+
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.30),
+                    rgba(0, 0, 0, 0.30)),
+                url("images/shirdi-temple.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* LOGIN CARD */
+
+        .login-card {
+            width: 100%;
+            max-width: 410px;
+            background: rgba(255, 248, 231, 0.96);
+            border: 1px solid #d8ad53;
+            border-radius: 12px;
+            padding: 36px 34px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .login-card h3 {
+            text-align: center;
+            font-size: 1.7rem;
+            color: #75450d;
+            margin-bottom: 28px;
+        }
+
+        /* INPUT */
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #d4c5a5;
+            border-radius: 6px;
+            height: 48px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .input-group:focus-within {
+            border-color: #c88b20;
+            box-shadow: 0 0 0 2px rgba(200, 139, 32, 0.2);
+        }
+
+        .input-icon {
+            width: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #98651c;
+        }
+
+        .input-group input {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 15px;
+            padding: 0 10px;
+            color: #333;
+        }
+
+        .toggle-password {
+            width: 45px;
+            height: 100%;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            color: #80500d;
+            font-size: 18px;
+        }
+
+        /* LOGIN BUTTON */
+
+        .btn-login {
+            width: 100%;
+            height: 46px;
+            margin-top: 5px;
+            background: linear-gradient(180deg,
+                    #e5ad36,
+                    #bd7915);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-login:hover {
+            filter: brightness(1.08);
+        }
+
+        .btn-login:active {
+            transform: translateY(1px);
+        }
+
+        /* FORGOT PASSWORD */
+
+        .forgot-password-wrap {
+            text-align: right;
+            margin-top: 16px;
+        }
+
+        .forgot-password-link {
+            font-size: 14px;
+            color: #8b5814;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .forgot-password-link:hover {
+            color: #b36d0c;
+        }
+
+        /* STATUS */
+
+        .status-message {
+            margin-top: 16px;
+            font-size: 14px;
+            text-align: center;
+            min-height: 20px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #583817;
+            color: #fff1cf;
+            text-align: center;
+            padding: 12px;
+            font-size: 13px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media(max-width:768px) {
+
+            .top-header {
+                padding: 10px 12px;
+                gap: 12px;
+            }
+
+            .emblem {
+                width: 50px;
+                height: 50px;
+            }
+
+            .header-titles {
+                margin-right: 0;
+                text-align: left;
+            }
+
+            .header-titles h1 {
+                font-size: 1.05rem;
+            }
+
+            .header-titles h2 {
+                font-size: 0.85rem;
+            }
+
+            .hero-section {
+                justify-content: center;
+                padding: 30px 16px;
+                background-position: center;
+            }
+
+            .login-card {
+                max-width: 390px;
+                padding: 28px 22px;
+            }
+        }
+
+        @media(max-width:380px) {
+            .header-titles h1 {
+                font-size: 0.9rem;
+            }
+
+            .header-titles h2 {
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+
+        <div class="emblem">
+            <img src="images/sai-logo.png" alt="Sai Baba Logo">
+        </div>
+
+        <div class="header-titles">
+            <h1>Shri Saibaba Sansthan Trust, Shirdi</h1>
+            <h2>Fulfilment Management System</h2>
+        </div>
+
+    </header>
+
+    <div class="accent-stripe"></div>
+
+    <!-- LOGIN SECTION -->
+
+    <main class="hero-section">
+
+        <section class="login-card">
+
+            <h3>User Login</h3>
+
+            <form id="loginForm">
+
+                <!-- USER ID -->
+
+                <div class="input-group">
+
+                    <span class="input-icon">
+                        👤
+                    </span>
+
+                    <input type="text" id="username" name="username" placeholder="Enter User ID" autocomplete="username"
+                        required>
+
+                </div>
+
+                <!-- PASSWORD -->
+
+                <div class="input-group">
+
+                    <span class="input-icon">
+                        🔑
+                    </span>
+
+                    <input type="password" id="password" name="password" placeholder="Enter Password"
+                        autocomplete="current-password" required>
+
+                    <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password">
+                        👁
+                    </button>
+
+                </div>
+
+                <!-- LOGIN -->
+
+                <button type="submit" class="btn-login">
+                    Login
+                </button>
+
+                <!-- FORGOT PASSWORD -->
+
+                <div class="forgot-password-wrap">
+
+                    <a href="#" class="forgot-password-link" id="forgotPasswordLink">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <div class="status-message" id="statusMessage" role="status" aria-live="polite">
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © Shri Saibaba Sansthan Trust, Shirdi
+    </footer>
+
+    <script>
+
+        /* ELEMENTS */
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const usernameInput =
+            document.getElementById("username");
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const togglePassword =
+            document.getElementById("togglePassword");
+
+        const forgotPassword =
+            document.getElementById("forgotPasswordLink");
+
+        const statusMessage =
+            document.getElementById("statusMessage");
+
+
+        /* SHOW / HIDE PASSWORD */
+
+        togglePassword.addEventListener("click", function () {
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+                togglePassword.textContent = "🙈";
+
+            } else {
+
+                passwordInput.type = "password";
+                togglePassword.textContent = "👁";
+
+            }
+
+        });
+
+
+        /* LOGIN */
+
+        loginForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value;
+
+            if (!username || !password) {
+
+                statusMessage.style.color = "red";
+
+                statusMessage.textContent =
+                    "Please enter User ID and Password.";
+
+                return;
+
+            }
+
+            // Connect your actual login API here.
+            // This demo does not authenticate users.
+
+            statusMessage.style.color = "#9b6215";
+
+            statusMessage.textContent =
+                "Login API integration is pending.";
+
+        });
+
+
+        /* FORGOT PASSWORD */
+
+        forgotPassword.addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            statusMessage.style.color = "#8b5814";
+
+            statusMessage.textContent =
+                "Please contact your system administrator.";
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SMPS - Investments | Sri Manasa Payroll Solutions</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            background-color: #d9d9d9;
+            color: #222222;
+            position: relative;
+        }
+
+        /* Top Brand Banner */
+        .top-banner {
+            background: linear-gradient(90deg, #cf3412 0%, #db3b16 50%, #c8300e 100%);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .brand-logo-wrap svg {
+            width: 54px;
+            height: 40px;
+        }
+
+        .brand-tagline {
+            font-style: italic;
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 2px;
+        }
+
+        .brand-title {
+            font-size: 1.65rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        /* Navigation Bar */
+        .nav-bar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #d4d4d4;
+            padding: 10px 36px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #cf3412;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 6px 12px;
+            border-radius: 5px;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .nav-link:hover {
+            background-color: #fdf1ed;
+        }
+
+        .nav-link.active {
+            color: #b8290d;
+            font-weight: 700;
+        }
+
+        /* Page Container */
+        .page-wrapper {
+            padding: 20px 36px 40px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .page-heading {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #b8290d;
+            margin-bottom: 20px;
+        }
+
+        /* 4-Column Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px 26px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .field-label {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #222222;
+        }
+
+        .field-label .req {
+            color: #c62828;
+            margin-left: 2px;
+        }
+
+        .form-control,
+        .form-select {
+            width: 100%;
+            height: 40px;
+            padding: 6px 12px;
+            border: 1px solid #b5b5b5;
+            border-radius: 4px;
+            background-color: #e6e6e6;
+            color: #333333;
+            font-size: 0.88rem;
+            outline: none;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #b8290d;
+            background-color: #efefef;
+        }
+
+        /* File Input Row */
+        .file-box {
+            width: 100%;
+            height: 40px;
+            border: 1px solid #b5b5b5;
+            border-radius: 4px;
+            background-color: #e6e6e6;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            gap: 10px;
+            overflow: hidden;
+        }
+
+        .file-box input[type="file"] {
+            display: none;
+        }
+
+        .btn-choose-file {
+            background-color: #d8d8d8;
+            border: 1px solid #8c8c8c;
+            border-radius: 3px;
+            padding: 3px 8px;
+            font-size: 0.78rem;
+            color: #222222;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .btn-choose-file:hover {
+            background-color: #cccccc;
+        }
+
+        .file-name {
+            font-size: 0.82rem;
+            color: #555555;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Form Action Buttons */
+        .form-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: flex-end;
+            gap: 14px;
+            margin-top: 16px;
+            padding-right: 48px;
+        }
+
+        .btn {
+            min-width: 96px;
+            height: 36px;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: #ffffff;
+            cursor: pointer;
+            transition: filter 0.15s ease;
+        }
+
+        .btn:hover {
+            filter: brightness(1.06);
+        }
+
+        .btn-reset {
+            background-color: #707070;
+        }
+
+        .btn-submit {
+            background-color: #b8290d;
+        }
+
+        /* Modal Overlay & Dialog */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 440px;
+            background-color: #ffffff;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+            text-align: center;
+        }
+
+        .modal-header {
+            background-color: #c62812;
+            color: #ffffff;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .modal-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            color: #c62812;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .modal-body {
+            padding: 24px 20px 22px;
+        }
+
+        .modal-message {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #222222;
+            margin-bottom: 20px;
+        }
+
+        .btn-ok {
+            background-color: #c62812;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            min-width: 72px;
+            height: 34px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-ok:hover {
+            filter: brightness(1.06);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1100px) {
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-actions {
+                padding-right: 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-wrapper {
+                padding: 16px;
+            }
+
+            .nav-bar {
+                padding: 10px 16px;
+            }
+
+            .brand-title {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top-banner">
+        <div class="brand-group">
+            <div class="brand-logo-wrap" aria-hidden="true">
+                <svg viewBox="0 0 80 60" fill="none">
+                    <circle cx="40" cy="12" r="4.5" fill="#ffffff" />
+                    <path d="M24 22C29 18 51 18 56 22" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+                    <path d="M18 30C26 24 54 24 62 30" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+                    <path d="M13 39C24 31 56 31 67 39" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+                    <path d="M20 48C30 41 50 41 60 48" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+                <span class="brand-tagline">Power of Synergy</span>
+            </div>
+            <h1 class="brand-title">Sri Manasa Payroll Solutions</h1>
+        </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#investments" class="nav-link active">Investments</a>
+        <a href="#withdraw" class="nav-link">Withdraw</a>
+        <a href="#reports" class="nav-link">Reports</a>
+    </nav>
+
+    <main class="page-wrapper">
+        <h2 class="page-heading">Investments</h2>
+
+        <form id="investmentForm" class="form-grid" novalidate>
+            <!-- Row 1 -->
+            <div class="field-group">
+                <label class="field-label" for="investorName">Investors Name<span class="req">*</span></label>
+                <input id="investorName" type="text" class="form-control" placeholder="Enter Investors Name" />
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="investmentType">Type Of Investment<span class="req">*</span></label>
+                <select id="investmentType" class="form-select">
+                    <option value="" selected disabled>Select Type Of Investment</option>
+                    <option value="Fixed Deposit">Fixed Deposit</option>
+                    <option value="Recurring Deposit">Recurring Deposit</option>
+                    <option value="Bond">Bond</option>
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="aadharNumber">Aadhar Number<span class="req">*</span></label>
+                <input id="aadharNumber" type="text" class="form-control" placeholder="Enter Aadhar Number" />
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="panNumber">PAN Number<span class="req">*</span></label>
+                <input id="panNumber" type="text" class="form-control" placeholder="Enter PAN Number" />
+            </div>
+
+            <!-- Row 2 -->
+            <div class="field-group">
+                <label class="field-label" for="mobileNumber">Mobile Number<span class="req">*</span></label>
+                <input id="mobileNumber" type="tel" class="form-control" placeholder="Enter Mobile Number" />
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="nomineeName">Nominee Name<span class="req">*</span></label>
+                <input id="nomineeName" type="text" class="form-control" placeholder="Enter Nominee Name" />
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="nomineeAadharImage">Nominee Aadhar Image<span
+                        class="req">*</span></label>
+                <div class="file-box">
+                    <button type="button" class="btn-choose-file" data-target="nomineeAadharImage">Choose File</button>
+                    <span class="file-name" id="nomineeAadharImageName">No file chosen</span>
+                    <input id="nomineeAadharImage" type="file" accept="image/*,.pdf" />
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="aadharImage">Aadhar Image<span class="req">*</span></label>
+                <div class="file-box">
+                    <button type="button" class="btn-choose-file" data-target="aadharImage">Choose File</button>
+                    <span class="file-name" id="aadharImageName">No file chosen</span>
+                    <input id="aadharImage" type="file" accept="image/*,.pdf" />
+                </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="field-group">
+                <label class="field-label" for="panCardImage">Pan Card Image<span class="req">*</span></label>
+                <div class="file-box">
+                    <button type="button" class="btn-choose-file" data-target="panCardImage">Choose File</button>
+                    <span class="file-name" id="panCardImageName">No file chosen</span>
+                    <input id="panCardImage" type="file" accept="image/*,.pdf" />
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="bankType">Type Of Bank<span class="req">*</span></label>
+                <select id="bankType" class="form-select">
+                    <option value="" selected disabled>Select Type Of Bank</option>
+                    <option value="Savings">Savings</option>
+                    <option value="Current">Current</option>
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="ifscCode">IFSC Code<span class="req">*</span></label>
+                <input id="ifscCode" type="text" class="form-control" placeholder="Enter IFSC Code" />
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="bankName">Bank Name<span class="req">*</span></label>
+                <input id="bankName" type="text" class="form-control" placeholder="Enter Bank Name" />
+            </div>
+
+            <!-- Row 4 -->
+            <div class="field-group">
+                <label class="field-label" for="bankAccountNumber">Bank Account Number<span class="req">*</span></label>
+                <input id="bankAccountNumber" type="text" class="form-control"
+                    placeholder="Enter Bank Account Number" />
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="investmentDate">Date Of Investment<span class="req">*</span></label>
+                <input id="investmentDate" type="date" class="form-control" />
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="interestRate">Rate Of Interest<span class="req">*</span></label>
+                <select id="interestRate" class="form-select">
+                    <option value="" selected disabled>Select Rate Of Interest</option>
+                    <option value="6.5%">6.5%</option>
+                    <option value="7.0%">7.0%</option>
+                    <option value="7.5%">7.5%</option>
+                    <option value="8.0%">8.0%</option>
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="bondImage">Issue Bond Image<span class="req">*</span></label>
+                <div class="file-box">
+                    <button type="button" class="btn-choose-file" data-target="bondImage">Choose File</button>
+                    <span class="file-name" id="bondImageName">No file chosen</span>
+                    <input id="bondImage" type="file" accept="image/*,.pdf" />
+                </div>
+            </div>
+
+            <!-- Row 5 -->
+            <div class="field-group">
+                <label class="field-label" for="chequeImage">Cheque<span class="req">*</span></label>
+                <div class="file-box">
+                    <button type="button" class="btn-choose-file" data-target="chequeImage">Choose File</button>
+                    <span class="file-name" id="chequeImageName">No file chosen</span>
+                    <input id="chequeImage" type="file" accept="image/*,.pdf" />
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="investmentAmount">Investment Amount<span class="req">*</span></label>
+                <input id="investmentAmount" type="number" class="form-control" placeholder="Enter Investment Amount" />
+            </div>
+
+            <!-- Buttons -->
+            <div class="form-actions">
+                <button type="button" id="resetBtn" class="btn btn-reset">Reset</button>
+                <button type="submit" id="submitBtn" class="btn btn-submit">Submit</button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal-backdrop" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <div class="modal-header" id="modalTitle">
+                <span class="modal-check" aria-hidden="true">&#10003;</span>
+                <span>Success</span>
+            </div>
+            <div class="modal-body">
+                <p class="modal-message">Investment Form Submitted Successfully &#128522;</p>
+                <button type="button" class="btn-ok" id="modalOkBtn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById("investmentForm");
+        const resetBtn = document.getElementById("resetBtn");
+        const successModal = document.getElementById("successModal");
+        const modalOkBtn = document.getElementById("modalOkBtn");
+
+        // Wire custom Choose File buttons to hidden file inputs
+        document.querySelectorAll(".btn-choose-file").forEach((btn) => {
+            const input = document.getElementById(btn.dataset.target);
+            const label = document.getElementById(`${btn.dataset.target}Name`);
+
+            btn.addEventListener("click", () => input.click());
+            input.addEventListener("change", () => {
+                label.textContent = input.files.length > 0 ? input.files[0].name : "No file chosen";
+            });
+        });
+
+        function resetFileLabels() {
+            document.querySelectorAll(".file-name").forEach((el) => {
+                el.textContent = "No file chosen";
+            });
+        }
+
+        resetBtn.addEventListener("click", () => {
+            form.reset();
+            resetFileLabels();
+        });
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            // Hook your API payload submission here before opening the modal
+            successModal.classList.add("open");
+        });
+
+        modalOkBtn.addEventListener("click", () => {
+            successModal.classList.remove("open");
+            form.reset();
+            resetFileLabels();
+        });
+    </script>
+</body>
+
+</html>
