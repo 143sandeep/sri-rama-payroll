@@ -860,12 +860,16 @@
 
       let displayName = metaName;
       if (!displayName) {
-        const { data: profile } = await sb
-          .from("profiles")
-          .select("employee_name")
-          .eq("auth_user_id", session.user.id)
-          .maybeSingle();
-        displayName = profile?.employee_name;
+        try {
+          const { data: profile } = await sb
+            .from("profiles")
+            .select("employee_name")
+            .eq("auth_user_id", session.user.id)
+            .maybeSingle();
+          displayName = profile?.employee_name;
+        } catch {
+          displayName = "";
+        }
       }
 
       userEl.textContent = displayName || session.user.email || "";
@@ -912,11 +916,6 @@
 
     function normalizeDigits(value) {
       return String(value || "").replace(/\D/g, "");
-    }
-
-    function maskIdDoc(digits) {
-      const clean = normalizeDigits(digits);
-      return clean.length === 12 ? "REDACTED" : "";
     }
 
     function formatCurrency(num) {
@@ -1050,14 +1049,14 @@
     document.getElementById("refreshReportsBtn").addEventListener("click", loadReportsAndDropdown);
 
     function refreshWithdrawPreview() {
-      const row = reportsCache.find((r) => r.investment_id === withdrawInvestmentIdEl.value);
+      const row = reportsCache.find((r) => String(r.investment_id) === String(withdrawInvestmentIdEl.value));
       const base = row ? Number(row.remaining_amount) || 0 : 0;
       const amt = Number(withdrawAmountEl.value) || 0;
       withdrawRemainingEl.value = formatCurrency(Math.max(0, base - amt));
     }
 
     withdrawInvestmentIdEl.addEventListener("change", () => {
-      const row = reportsCache.find((r) => r.investment_id === withdrawInvestmentIdEl.value);
+      const row = reportsCache.find((r) => String(r.investment_id) === String(withdrawInvestmentIdEl.value));
       if (row) {
         withdrawNameEl.value = row.user_name;
         withdrawPanEl.value = row.pan_number;
@@ -1132,30 +1131,33 @@
       const submitBtn = document.getElementById("submitBtn");
       submitBtn.disabled = true;
       try {
+        const payload = {
+          investor_name,
+          investment_type,
+          pan_number,
+          mobile_number,
+          nominee_name,
+          bank_type,
+          ifsc_code,
+          bank_name,
+          account_masked: acctDigits,
+          investment_date,
+          interest_rate,
+          amount
+        };
+
         const { data: inserted, error } = await sb
           .from("investments")
-          .insert({
-            investor_name,
-            investment_type,
-            id_masked: maskIdDoc(idDigits),
-            pan_number,
-            mobile_number,
-            nominee_name,
-            bank_type,
-            ifsc_code,
-            bank_name,
-            account_masked: acctDigits,
-            investment_date,
-            interest_rate,
-            amount
-          })
-          .select("id")
-          .single();
+          .insert(payload)
+          .select()
+          .maybeSingle();
 
         if (error) return openModal(error.message, "Error");
 
+        const newId = inserted?.investment_id ?? inserted?.id ?? `local-${Date.now()}`;
+
         reportsCache.unshift({
-          investment_id: inserted?.id ?? `local-${Date.now()}`,
+          investment_id: newId,
           user_name: investor_name,
           pan_number,
           investment_type,
@@ -1200,7 +1202,7 @@
         return openModal("Please fill all required withdrawal fields.", "Error");
       }
 
-      const selectedRow = reportsCache.find((r) => r.investment_id === investment_id);
+      const selectedRow = reportsCache.find((r) => String(r.investment_id) === String(investment_id));
       const availableBalance = selectedRow ? Number(selectedRow.remaining_amount) || 0 : 0;
       if (amount > availableBalance) {
         return openModal(`Withdraw amount exceeds remaining balance (${formatCurrency(availableBalance)}).`, "Error");
