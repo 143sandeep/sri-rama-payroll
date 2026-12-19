@@ -141,7 +141,7 @@
       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpbmFydGZxZnR0eGdua3NxampqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5Mjg0OTAsImV4cCI6MjExMjUwNDQ5MH0.hSK70nr8ckaFeeIxjmsvB7LzbjPcAccOxPPyK-g9q6c"
     );
 
-    const HOME_URL = "./home%20page.html";
+    const HOME_URL = "./home.html";
 
     const { data: { session } } = await sb.auth.getSession();
     if (session) window.location.replace(HOME_URL);

@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRP - Sri Rama Payroll | Home</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: #ffffff;
+      color: #222222;
+    }
+
+    body.form-mode {
+      background-color: #e8e8e8;
+    }
+
+    .top-banner {
+      background: linear-gradient(90deg, #cf3412 0%, #db3b16 50%, #c8300e 100%);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .brand-logo-wrap svg {
+      width: 54px;
+      height: 40px;
+    }
+
+    .brand-tagline {
+      font-style: italic;
+      font-size: 0.65rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 2px;
+    }
+
+    .brand-title {
+      font-size: 1.65rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-bar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #d4d4d4;
+      padding: 10px 36px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: #222222;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 6px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      background-color: #fdf1ed;
+      color: #cf3412;
+    }
+
+    .nav-link.active {
+      background-color: #cf3412;
+      color: #ffffff;
+    }
+
+    .nav-spacer {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #444444;
+    }
+
+    .page-wrapper {
+      flex: 1;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    body.form-mode .page-wrapper {
+      justify-content: flex-start;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .cards-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      padding: 16px 0;
+    }
+
+    .action-card {
+      background-color: #ffffff;
+      border: 2px solid #b8290d;
+      border-radius: 10px;
+      padding: 36px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #111111;
+      min-height: 250px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+    }
+
+    .action-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 22px rgba(184, 41, 13, 0.14);
+    }
+
+    .card-illustration {
+      width: 140px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .card-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .page-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #b8290d;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #b8290d;
+    }
+
+    .reports-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #b8290d;
+      flex-wrap: wrap;
+    }
+
+    .reports-header .page-heading {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .reports-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      width: 220px;
+      height: 36px;
+      padding: 6px 12px;
+      border: 1px solid #888888;
+      border-radius: 4px;
+      background-color: #ffffff;
+      font-size: 0.88rem;
+    }
+
+    .btn-outline {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid #b8290d;
+      border-radius: 4px;
+      background-color: #ffffff;
+      color: #b8290d;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reports-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .summary-card {
+      background: #ffffff;
+      border: 1px solid #d4d4d4;
+      border-left: 4px solid #b8290d;
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .summary-label {
+      font-size: 0.78rem;
+      color: #555555;
+      font-weight: 600;
+    }
+
+    .summary-value {
+      font-size: 1.1rem;
+      color: #111111;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .reports-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .reports-table th,
+    .reports-table td {
+      border: 1px solid #333333;
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    .reports-table thead th {
+      background-color: #b8290d;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .reports-table tfoot th {
+      background-color: #f4d8d1;
+      color: #111111;
+      font-weight: 700;
+    }
+
+    .reports-table tbody tr:nth-child(odd) {
+      background-color: #ffffff;
+    }
+
+    .reports-table tbody tr:nth-child(even) {
+      background-color: #f4d8d1;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px 26px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #222222;
+    }
+
+    .field-label .req {
+      color: #c62828;
+      margin-left: 2px;
+    }
+
+    .form-control,
+    .form-select {
+      width: 100%;
+      height: 40px;
+      padding: 6px 12px;
+      border: 1px solid #b5b5b5;
+      border-radius: 4px;
+      background-color: #efefef;
+      color: #333333;
+      font-size: 0.88rem;
+    }
+
+    .form-control[readonly] {
+      background-color: #e2e2e2;
+      color: #111111;
+      font-weight: 600;
+    }
+
+    .form-control.invalid,
+    .form-select.invalid {
+      border-color: #c62828;
+      background-color: #fff5f5;
+    }
+
+    .field-error {
+      font-size: 0.76rem;
+      color: #c62828;
+      min-height: 14px;
+    }
+
+    .file-box {
+      width: 100%;
+      height: 40px;
+      border: 1px solid #b5b5b5;
+      border-radius: 4px;
+      background-color: #efefef;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .file-box.invalid {
+      border-color: #c62828;
+      background-color: #fff5f5;
+    }
+
+    .file-box input[type="file"] {
+      display: none;
+    }
+
+    .btn-choose-file {
+      background-color: #d8d8d8;
+      border: 1px solid #8c8c8c;
+      border-radius: 3px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .file-name {
+      font-size: 0.82rem;
+      color: #555555;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      min-width: 96px;
+      height: 36px;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      background-color: #707070;
+    }
+
+    .btn-submit {
+      background-color: #b8290d;
+    }
+
+    .bottom-footer {
+      background-color: #cf3412;
+      color: #ffffff;
+      padding: 12px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background-color: #ffffff;
+      border-radius: 6px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .modal-header {
+      background-color: #c62812;
+      color: #ffffff;
+      padding: 12px 16px;
+      font-weight: 600;
+    }
+
+    .modal-body {
+      padding: 24px 20px 22px;
+    }
+
+    .modal-message {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .btn-ok {
+      background-color: #c62812;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      min-width: 72px;
+      height: 34px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+        margin: 0 auto;
+      }
+
+      .reports-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .reports-summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body hidden>
+  <header class="top-banner">
+    <div class="brand-group">
+      <div class="brand-logo-wrap" aria-hidden="true">
+        <svg viewBox="0 0 80 60" fill="none">
+          <circle cx="40" cy="12" r="4.5" fill="#ffffff" />
+          <path d="M24 22C29 18 51 18 56 22" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M18 30C26 24 54 24 62 30" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M13 39C24 31 56 31 67 39" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M20 48C30 41 50 41 60 48" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <span class="brand-tagline">Power of Synergy</span>
+      </div>
+      <h1 class="brand-title">Sri Rama Payroll</h1>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Primary Navigation">
+    <a href="#home" class="nav-link active" data-view="homeView">Home</a>
+    <a href="#investments" class="nav-link" data-view="investmentsView">Investments</a>
+    <a href="#withdraw" class="nav-link" data-view="withdrawView">Withdraw</a>
+    <a href="#reports" class="nav-link" data-view="reportsView">Reports</a>
+    <div class="nav-spacer">
+      <span id="userEmail"></span>
+      <button type="button" id="logoutBtn" class="btn-outline">Logout</button>
+    </div>
+  </nav>
+
+  <main class="page-wrapper">
+    <section id="homeView" class="view-section active" aria-label="Home">
+      <div class="cards-grid">
+        <a href="#investments" class="action-card" data-open-view="investmentsView">
+          <div class="card-illustration" aria-hidden="true">
+            <svg viewBox="0 0 140 100">
+              <ellipse cx="70" cy="48" rx="46" ry="28" fill="#2c7da0" />
+              <circle cx="70" cy="44" r="10" fill="#f4b41a" />
+            </svg>
+          </div>
+          <span class="card-label">Investments</span>
+        </a>
+        <a href="#withdraw" class="action-card" data-open-view="withdrawView">
+          <div class="card-illustration" aria-hidden="true">
+            <svg viewBox="0 0 140 100">
+              <rect x="46" y="14" width="48" height="36" rx="4" fill="#90be6d" stroke="#4d908e" stroke-width="2.5" />
+            </svg>
+          </div>
+          <span class="card-label">Withdraw</span>
+        </a>
+        <a href="#reports" class="action-card" data-open-view="reportsView">
+          <div class="card-illustration" aria-hidden="true">
+            <svg viewBox="0 0 140 100">
+              <rect x="38" y="14" width="52" height="68" rx="5" fill="#e9ecef" stroke="#3d5a80" stroke-width="2.5" />
+            </svg>
+          </div>
+          <span class="card-label">Reports</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="investmentsView" class="view-section" aria-label="Investments">
+      <h2 class="page-heading">Investments</h2>
+      <form id="investmentForm" class="form-grid" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="investorName">Investors Name<span class="req">*</span></label>
+          <input id="investorName" type="text" class="form-control" placeholder="Enter Investors Name" />
+          <span class="field-error" id="investorNameError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="investmentType">Type Of Investment<span class="req">*</span></label>
+          <select id="investmentType" class="form-select">
+            <option value="" selected disabled>Select Type Of Investment</option>
+            <option value="Fixed Deposit">Fixed Deposit</option>
+            <option value="Recurring Deposit">Recurring Deposit</option>
+            <option value="Bond">Bond</option>
+          </select>
+          <span class="field-error" id="investmentTypeError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="aadhaarNumber">Aadhaar Number<span class="req">*</span></label>
+          <input id="aadhaarNumber" type="text" inputmode="numeric" maxlength="12" class="form-control"
+            placeholder="Enter 12-digit ID" />
+          <span class="field-error" id="aadhaarNumberError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="panNumber">PAN Number<span class="req">*</span></label>
+          <input id="panNumber" type="text" maxlength="10" class="form-control" placeholder="ABCDE1234F" />
+          <span class="field-error" id="panNumberError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="mobileNumber">Mobile Number<span class="req">*</span></label>
+          <input id="mobileNumber" type="tel" inputmode="numeric" maxlength="10" class="form-control"
+            placeholder="10-digit mobile" />
+          <span class="field-error" id="mobileNumberError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="nomineeName">Nominee Name<span class="req">*</span></label>
+          <input id="nomineeName" type="text" class="form-control" placeholder="Enter Nominee Name" />
+          <span class="field-error" id="nomineeNameError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="nomineeDocImage">Nominee ID Document<span class="req">*</span></label>
+          <div class="file-box" id="nomineeDocImageBox">
+            <button type="button" class="btn-choose-file" data-target="nomineeDocImage">Choose File</button>
+            <span class="file-name" id="nomineeDocImageName">No file chosen</span>
+            <input id="nomineeDocImage" type="file" accept="image/*,.pdf" />
+          </div>
+          <span class="field-error" id="nomineeDocImageError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="idDocImage">ID Document Image<span class="req">*</span></label>
+          <div class="file-box" id="idDocImageBox">
+            <button type="button" class="btn-choose-file" data-target="idDocImage">Choose File</button>
+            <span class="file-name" id="idDocImageName">No file chosen</span>
+            <input id="idDocImage" type="file" accept="image/*,.pdf" />
+          </div>
+          <span class="field-error" id="idDocImageError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="panCardImage">Pan Card Image<span class="req">*</span></label>
+          <div class="file-box" id="panCardImageBox">
+            <button type="button" class="btn-choose-file" data-target="panCardImage">Choose File</button>
+            <span class="file-name" id="panCardImageName">No file chosen</span>
+            <input id="panCardImage" type="file" accept="image/*,.pdf" />
+          </div>
+          <span class="field-error" id="panCardImageError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="bankType">Type Of Bank<span class="req">*</span></label>
+          <select id="bankType" class="form-select">
+            <option value="" selected disabled>Select Type Of Bank</option>
+            <option value="Savings">Savings</option>
+            <option value="Current">Current</option>
+          </select>
+          <span class="field-error" id="bankTypeError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="ifscCode">IFSC Code<span class="req">*</span></label>
+          <input id="ifscCode" type="text" maxlength="11" class="form-control" placeholder="SBIN0001234" />
+          <span class="field-error" id="ifscCodeError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="bankName">Bank Name<span class="req">*</span></label>
+          <input id="bankName" type="text" class="form-control" placeholder="Enter Bank Name" />
+          <span class="field-error" id="bankNameError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="bankAccountNumber">Bank Account Number<span class="req">*</span></label>
+          <input id="bankAccountNumber" type="text" inputmode="numeric" maxlength="20" class="form-control"
+            placeholder="Enter Bank Account Number" />
+          <span class="field-error" id="bankAccountNumberError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="investmentDate">Date Of Investment<span class="req">*</span></label>
+          <input id="investmentDate" type="date" class="form-control" />
+          <span class="field-error" id="investmentDateError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="interestRate">Rate Of Interest<span class="req">*</span></label>
+          <select id="interestRate" class="form-select">
+            <option value="" selected disabled>Select Rate Of Interest</option>
+            <option value="6.5%">6.5%</option>
+            <option value="7.0%">7.0%</option>
+            <option value="7.5%">7.5%</option>
+            <option value="8.0%">8.0%</option>
+          </select>
+          <span class="field-error" id="interestRateError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="bondImage">Issue Bond Image<span class="req">*</span></label>
+          <div class="file-box" id="bondImageBox">
+            <button type="button" class="btn-choose-file" data-target="bondImage">Choose File</button>
+            <span class="file-name" id="bondImageName">No file chosen</span>
+            <input id="bondImage" type="file" accept="image/*,.pdf" />
+          </div>
+          <span class="field-error" id="bondImageError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="chequeImage">Cheque<span class="req">*</span></label>
+          <div class="file-box" id="chequeImageBox">
+            <button type="button" class="btn-choose-file" data-target="chequeImage">Choose File</button>
+            <span class="file-name" id="chequeImageName">No file chosen</span>
+            <input id="chequeImage" type="file" accept="image/*,.pdf" />
+          </div>
+          <span class="field-error" id="chequeImageError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="investmentAmount">Investment Amount<span class="req">*</span></label>
+          <input id="investmentAmount" type="number" min="1" step="any" class="form-control"
+            placeholder="Enter Investment Amount" />
+          <span class="field-error" id="investmentAmountError"></span>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="resetBtn" class="btn btn-reset">Reset</button>
+          <button type="submit" id="submitBtn" class="btn btn-submit">Submit</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="withdrawView" class="view-section" aria-label="Withdraw">
+      <h2 class="page-heading">Withdraw</h2>
+      <form id="withdrawForm" class="form-grid" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="withdrawInvestmentId">Investment Record<span class="req">*</span></label>
+          <select id="withdrawInvestmentId" class="form-select">
+            <option value="" selected disabled>Select Investment</option>
+          </select>
+          <span class="field-error" id="withdrawInvestmentIdError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="withdrawName">Name<span class="req">*</span></label>
+          <input id="withdrawName" type="text" class="form-control" placeholder="Enter Name" />
+          <span class="field-error" id="withdrawNameError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="withdrawPan">PAN Number<span class="req">*</span></label>
+          <input id="withdrawPan" type="text" maxlength="10" class="form-control" placeholder="ABCDE1234F" />
+          <span class="field-error" id="withdrawPanError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="withdrawDate">Date<span class="req">*</span></label>
+          <input id="withdrawDate" type="date" class="form-control" />
+          <span class="field-error" id="withdrawDateError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="withdrawAmount">Withdraw Amount<span class="req">*</span></label>
+          <input id="withdrawAmount" type="number" min="1" step="any" class="form-control"
+            placeholder="Enter Withdraw Amount" />
+          <span class="field-error" id="withdrawAmountError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="withdrawRemainingPreview">Remaining Amount</label>
+          <input id="withdrawRemainingPreview" type="text" class="form-control" value="₹0" readonly />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="withdrawInvestmentType">Type Of Investment<span class="req">*</span></label>
+          <select id="withdrawInvestmentType" class="form-select">
+            <option value="" selected disabled>Select Type Of Investment</option>
+            <option value="Fixed Deposit">Fixed Deposit</option>
+            <option value="Recurring Deposit">Recurring Deposit</option>
+            <option value="Bond">Bond</option>
+          </select>
+          <span class="field-error" id="withdrawInvestmentTypeError"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="withdrawRemarks">Remarks</label>
+          <input id="withdrawRemarks" type="text" class="form-control" placeholder="Optional note" />
+        </div>
+        <div class="form-actions">
+          <button type="button" id="resetWithdrawBtn" class="btn btn-reset">Reset</button>
+          <button type="submit" id="submitWithdrawBtn" class="btn btn-submit">Submit</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="reportsView" class="view-section" aria-label="Reports">
+      <div class="reports-header">
+        <h2 class="page-heading">Reports</h2>
+        <div class="reports-controls">
+          <button type="button" id="refreshReportsBtn" class="btn-outline">Refresh</button>
+          <input type="search" id="reportSearch" class="search-input" placeholder="Search user..." />
+        </div>
+      </div>
+      <div class="reports-summary-grid" aria-label="Reports Totals">
+        <div class="summary-card">
+          <div class="summary-label">Records</div>
+          <div class="summary-value" id="summaryCount">0</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">Total Investment</div>
+          <div class="summary-value" id="summaryInvestment">₹0</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">Total Withdrawal</div>
+          <div class="summary-value" id="summaryWithdrawal">₹0</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">Remaining Balance</div>
+          <div class="summary-value" id="summaryRemaining">₹0</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="reports-table" id="reportsTable">
+          <thead>
+            <tr>
+              <th>User Name</th>
+              <th>PAN</th>
+              <th>Type</th>
+              <th>Total Investment</th>
+              <th>Withdrawal Amount</th>
+              <th>Remaining Amount</th>
+            </tr>
+          </thead>
+          <tbody id="reportsTableBody"></tbody>
+          <tfoot>
+            <tr>
+              <th colspan="3">Totals</th>
+              <th id="footerTotalInvestment">₹0</th>
+              <th id="footerTotalWithdrawal">₹0</th>
+              <th id="footerTotalRemaining">₹0</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom-footer">
+    <span>&copy; 2026 Sri Rama Payroll. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms &amp; Conditions</a>
+      <a href="#support">Support</a>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="statusModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header" id="modalHeadingText">Success</div>
+      <div class="modal-body">
+        <p class="modal-message" id="modalMessage">Saved</p>
+        <button type="button" class="btn-ok" id="modalOkBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+    const sb = createClient(
+      "https://sinartfqfttxgnksqjjj.supabase.co",
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpbmFydGZxZnR0eGdua3NxampqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5Mjg0OTAsImV4cCI6MjExMjUwNDQ5MH0.hSK70nr8ckaFeeIxjmsvB7LzbjPcAccOxPPyK-g9q6c"
+    );
+
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) {
+      window.location.replace("./index.html");
+    } else {
+      const userEl = document.getElementById("userEmail");
+      const metaName =
+        session.user.user_metadata?.full_name ||
+        session.user.user_metadata?.name ||
+        session.user.user_metadata?.employee_name;
+
+      let displayName = metaName;
+      if (!displayName) {
+        const { data: profile } = await sb
+          .from("profiles")
+          .select("employee_name")
+          .eq("auth_user_id", session.user.id)
+          .maybeSingle();
+        displayName = profile?.employee_name;
+      }
+
+      userEl.textContent = displayName || session.user.email || "";
+      userEl.title = session.user.email || "";
+      document.body.hidden = false;
+    }
+
+    const PAN_REGEX = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
+    const MOBILE_REGEX = /^[6-9][0-9]{9}$/;
+    const IFSC_REGEX = /^[A-Z]{4}0[A-Z0-9]{6}$/;
+    const ID_DOC_REGEX = /^[2-9][0-9]{11}$/;
+
+    const HASH_TO_VIEW = {
+      "#home": "homeView",
+      "#investments": "investmentsView",
+      "#withdraw": "withdrawView",
+      "#reports": "reportsView"
+    };
+
+    const FILE_FIELDS = ["nomineeDocImage", "idDocImage", "panCardImage", "bondImage", "chequeImage"];
+
+    const navLinks = document.querySelectorAll(".nav-link");
+    const viewSections = document.querySelectorAll(".view-section");
+    const openViewCards = document.querySelectorAll("[data-open-view]");
+    const reportsTableBody = document.getElementById("reportsTableBody");
+    const reportSearch = document.getElementById("reportSearch");
+    const withdrawInvestmentIdEl = document.getElementById("withdrawInvestmentId");
+    const withdrawNameEl = document.getElementById("withdrawName");
+    const withdrawPanEl = document.getElementById("withdrawPan");
+    const withdrawAmountEl = document.getElementById("withdrawAmount");
+    const withdrawRemainingEl = document.getElementById("withdrawRemainingPreview");
+    const withdrawTypeEl = document.getElementById("withdrawInvestmentType");
+
+    let reportsCache = [];
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function normalizeDigits(value) {
+      return String(value || "").replace(/\D/g, "");
+    }
+
+    function maskIdDoc(digits) {
+      const clean = normalizeDigits(digits);
+      return clean.length === 12 ? "REDACTED" : "";
+    }
+
+    function formatCurrency(num) {
+      return "₹" + (Number(num) || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    }
+
+    function setFieldError(id, message) {
+      const el = document.getElementById(id);
+      const errEl = document.getElementById(`${id}Error`);
+      const boxEl = document.getElementById(`${id}Box`);
+      if (el) el.classList.toggle("invalid", Boolean(message));
+      if (boxEl) boxEl.classList.toggle("invalid", Boolean(message));
+      if (errEl) errEl.textContent = message || "";
+    }
+
+    function openModal(message, heading = "Success") {
+      document.getElementById("modalHeadingText").textContent = heading;
+      document.getElementById("modalMessage").textContent = message;
+      document.getElementById("statusModal").classList.add("open");
+    }
+
+    document.getElementById("modalOkBtn").addEventListener("click", () => {
+      document.getElementById("statusModal").classList.remove("open");
+    });
+
+    function setActiveView(viewId) {
+      viewSections.forEach((sec) => sec.classList.toggle("active", sec.id === viewId));
+      navLinks.forEach((link) => link.classList.toggle("active", link.dataset.view === viewId));
+      document.body.classList.toggle("form-mode", viewId !== "homeView");
+    }
+
+    navLinks.forEach((link) => link.addEventListener("click", (e) => {
+      e.preventDefault();
+      setActiveView(link.dataset.view);
+    }));
+
+    openViewCards.forEach((card) => card.addEventListener("click", (e) => {
+      e.preventDefault();
+      setActiveView(card.dataset.openView);
+    }));
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      window.location.replace("./index.html");
+    });
+
+    function computeReportTotals(rows) {
+      return rows.reduce(
+        (acc, r) => {
+          const inv = Number(r.total_investment) || 0;
+          const wd = Number(r.withdrawal_amount) || 0;
+          const rem = r.remaining_amount !== undefined && r.remaining_amount !== null
+            ? Number(r.remaining_amount) || 0
+            : Math.max(0, inv - wd);
+          acc.count += 1;
+          acc.totalInvestment += inv;
+          acc.totalWithdrawal += wd;
+          acc.totalRemaining += rem;
+          return acc;
+        },
+        { count: 0, totalInvestment: 0, totalWithdrawal: 0, totalRemaining: 0 }
+      );
+    }
+
+    function syncWithdrawDropdown() {
+      withdrawInvestmentIdEl.innerHTML =
+        '<option value="" selected disabled>Select Investment</option>' +
+        reportsCache.map((r) => (
+          `<option value="${escapeHtml(r.investment_id)}">${escapeHtml(r.user_name)} — ${escapeHtml(r.investment_type)} (Rem: ${formatCurrency(r.remaining_amount)})</option>`
+        )).join("");
+    }
+
+    function renderReportsTable() {
+      const q = (reportSearch.value || "").trim().toLowerCase();
+      const rows = reportsCache.filter(
+        (r) =>
+          (r.user_name || "").toLowerCase().includes(q) ||
+          (r.pan_number || "").toLowerCase().includes(q) ||
+          (r.investment_type || "").toLowerCase().includes(q)
+      );
+      const totals = computeReportTotals(rows);
+
+      document.getElementById("summaryCount").textContent = String(totals.count);
+      document.getElementById("summaryInvestment").textContent = formatCurrency(totals.totalInvestment);
+      document.getElementById("summaryWithdrawal").textContent = formatCurrency(totals.totalWithdrawal);
+      document.getElementById("summaryRemaining").textContent = formatCurrency(totals.totalRemaining);
+
+      document.getElementById("footerTotalInvestment").textContent = formatCurrency(totals.totalInvestment);
+      document.getElementById("footerTotalWithdrawal").textContent = formatCurrency(totals.totalWithdrawal);
+      document.getElementById("footerTotalRemaining").textContent = formatCurrency(totals.totalRemaining);
+
+      reportsTableBody.innerHTML = rows.length
+        ? rows.map((r) => {
+          const inv = Number(r.total_investment) || 0;
+          const wd = Number(r.withdrawal_amount) || 0;
+          const rem = r.remaining_amount !== undefined && r.remaining_amount !== null
+            ? Number(r.remaining_amount) || 0
+            : Math.max(0, inv - wd);
+          return `
+              <tr>
+                <td>${escapeHtml(r.user_name)}</td>
+                <td>${escapeHtml(r.pan_number)}</td>
+                <td>${escapeHtml(r.investment_type)}</td>
+                <td>${formatCurrency(inv)}</td>
+                <td>${formatCurrency(wd)}</td>
+                <td>${formatCurrency(rem)}</td>
+              </tr>
+            `;
+        }).join("")
+        : `<tr><td colspan="6">No records found.</td></tr>`;
+    }
+
+    async function loadReportsAndDropdown() {
+      const { data, error } = await sb
+        .from("reports_summary")
+        .select("investment_id, user_name, pan_number, investment_type, total_investment, withdrawal_amount, remaining_amount, investment_saved_at")
+        .order("investment_saved_at", { ascending: false });
+
+      if (error) {
+        console.error(error.message);
+        reportsTableBody.innerHTML = `<tr><td colspan="6">Failed to load: ${escapeHtml(error.message)}</td></tr>`;
+        return;
+      }
+
+      reportsCache = data || [];
+      renderReportsTable();
+      syncWithdrawDropdown();
+    }
+
+    reportSearch.addEventListener("input", renderReportsTable);
+    document.getElementById("refreshReportsBtn").addEventListener("click", loadReportsAndDropdown);
+
+    function refreshWithdrawPreview() {
+      const row = reportsCache.find((r) => r.investment_id === withdrawInvestmentIdEl.value);
+      const base = row ? Number(row.remaining_amount) || 0 : 0;
+      const amt = Number(withdrawAmountEl.value) || 0;
+      withdrawRemainingEl.value = formatCurrency(Math.max(0, base - amt));
+    }
+
+    withdrawInvestmentIdEl.addEventListener("change", () => {
+      const row = reportsCache.find((r) => r.investment_id === withdrawInvestmentIdEl.value);
+      if (row) {
+        withdrawNameEl.value = row.user_name;
+        withdrawPanEl.value = row.pan_number;
+        withdrawTypeEl.value = row.investment_type;
+      }
+      refreshWithdrawPreview();
+    });
+
+    withdrawAmountEl.addEventListener("input", refreshWithdrawPreview);
+
+    document.querySelectorAll(".btn-choose-file").forEach((btn) => {
+      btn.addEventListener("click", () => document.getElementById(btn.dataset.target)?.click());
+    });
+
+    FILE_FIELDS.forEach((id) => {
+      const input = document.getElementById(id);
+      input.addEventListener("change", () => {
+        document.getElementById(`${id}Name`).textContent = input.files?.[0]?.name || "No file chosen";
+        setFieldError(id, "");
+      });
+    });
+
+    document.getElementById("investmentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const fieldIds = [
+        "investorName", "investmentType", "aadhaarNumber", "panNumber", "mobileNumber",
+        "nomineeName", ...FILE_FIELDS, "bankType", "ifscCode", "bankName",
+        "bankAccountNumber", "investmentDate", "interestRate", "investmentAmount"
+      ];
+      fieldIds.forEach((id) => setFieldError(id, ""));
+
+      const investor_name = document.getElementById("investorName").value.trim();
+      const investment_type = document.getElementById("investmentType").value;
+      const idDigits = normalizeDigits(document.getElementById("aadhaarNumber").value);
+      const pan_number = document.getElementById("panNumber").value.trim().toUpperCase();
+      const mobile_number = normalizeDigits(document.getElementById("mobileNumber").value);
+      const nominee_name = document.getElementById("nomineeName").value.trim();
+      const bank_type = document.getElementById("bankType").value;
+      const ifsc_code = document.getElementById("ifscCode").value.trim().toUpperCase();
+      const bank_name = document.getElementById("bankName").value.trim();
+      const acctDigits = normalizeDigits(document.getElementById("bankAccountNumber").value);
+      const investment_date = document.getElementById("investmentDate").value;
+      const interest_rate = parseFloat(document.getElementById("interestRate").value);
+      const amount = Number(document.getElementById("investmentAmount").value);
+
+      let ok = true;
+      if (!investor_name) { setFieldError("investorName", "Investor name required"); ok = false; }
+      if (!investment_type) { setFieldError("investmentType", "Select type"); ok = false; }
+      if (!ID_DOC_REGEX.test(idDigits)) { setFieldError("aadhaarNumber", "Enter valid 12-digit ID"); ok = false; }
+      if (!PAN_REGEX.test(pan_number)) { setFieldError("panNumber", "Format: ABCDE1234F"); ok = false; }
+      if (!MOBILE_REGEX.test(mobile_number)) { setFieldError("mobileNumber", "10 digits, starts 6-9"); ok = false; }
+      if (!nominee_name) { setFieldError("nomineeName", "Nominee name required"); ok = false; }
+      if (!bank_type) { setFieldError("bankType", "Select bank type"); ok = false; }
+      if (!IFSC_REGEX.test(ifsc_code)) { setFieldError("ifscCode", "Format: SBIN0001234"); ok = false; }
+      if (!bank_name) { setFieldError("bankName", "Bank name required"); ok = false; }
+      if (!acctDigits) { setFieldError("bankAccountNumber", "Account number required"); ok = false; }
+      if (!investment_date) { setFieldError("investmentDate", "Select date"); ok = false; }
+      if (Number.isNaN(interest_rate) || interest_rate <= 0) { setFieldError("interestRate", "Select rate"); ok = false; }
+      if (!(amount > 0)) { setFieldError("investmentAmount", "Enter valid amount"); ok = false; }
+
+      FILE_FIELDS.forEach((id) => {
+        const input = document.getElementById(id);
+        if (!input?.files?.length) {
+          setFieldError(id, "Choose a file");
+          ok = false;
+        }
+      });
+
+      if (!ok) return;
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      try {
+        const { data: inserted, error } = await sb
+          .from("investments")
+          .insert({
+            investor_name,
+            investment_type,
+            id_masked: maskIdDoc(idDigits),
+            pan_number,
+            mobile_number,
+            nominee_name,
+            bank_type,
+            ifsc_code,
+            bank_name,
+            account_masked: acctDigits,
+            investment_date,
+            interest_rate,
+            amount
+          })
+          .select("id")
+          .single();
+
+        if (error) return openModal(error.message, "Error");
+
+        reportsCache.unshift({
+          investment_id: inserted?.id ?? `local-${Date.now()}`,
+          user_name: investor_name,
+          pan_number,
+          investment_type,
+          total_investment: amount,
+          withdrawal_amount: 0,
+          remaining_amount: amount,
+          investment_saved_at: new Date().toISOString()
+        });
+        renderReportsTable();
+        syncWithdrawDropdown();
+
+        e.target.reset();
+        FILE_FIELDS.forEach((id) => {
+          document.getElementById(`${id}Name`).textContent = "No file chosen";
+        });
+        await loadReportsAndDropdown();
+        openModal("Investment Saved Successfully");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("investmentForm").reset();
+      FILE_FIELDS.forEach((id) => {
+        document.getElementById(`${id}Name`).textContent = "No file chosen";
+        setFieldError(id, "");
+      });
+    });
+
+    document.getElementById("withdrawForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const investment_id = withdrawInvestmentIdEl.value;
+      const investor_name = withdrawNameEl.value.trim();
+      const pan_number = withdrawPanEl.value.trim().toUpperCase();
+      const withdraw_date = document.getElementById("withdrawDate").value;
+      const amount = Number(withdrawAmountEl.value);
+      const investment_type = withdrawTypeEl.value;
+      const remarks = document.getElementById("withdrawRemarks").value.trim() || null;
+
+      if (!investment_id || !investor_name || !PAN_REGEX.test(pan_number) || !withdraw_date || amount <= 0 || !investment_type) {
+        return openModal("Please fill all required withdrawal fields.", "Error");
+      }
+
+      const selectedRow = reportsCache.find((r) => r.investment_id === investment_id);
+      const availableBalance = selectedRow ? Number(selectedRow.remaining_amount) || 0 : 0;
+      if (amount > availableBalance) {
+        return openModal(`Withdraw amount exceeds remaining balance (${formatCurrency(availableBalance)}).`, "Error");
+      }
+
+      const submitWithdrawBtn = document.getElementById("submitWithdrawBtn");
+      submitWithdrawBtn.disabled = true;
+      try {
+        const { error } = await sb.from("withdrawals").insert({
+          investment_id,
+          investor_name,
+          pan_number,
+          withdraw_date,
+          amount,
+          investment_type,
+          remarks
+        });
+
+        if (error) return openModal(error.message, "Error");
+
+        if (selectedRow) {
+          selectedRow.withdrawal_amount = (Number(selectedRow.withdrawal_amount) || 0) + amount;
+          selectedRow.remaining_amount = Math.max(0, (Number(selectedRow.total_investment) || 0) - selectedRow.withdrawal_amount);
+          renderReportsTable();
+          syncWithdrawDropdown();
+        }
+
+        e.target.reset();
+        withdrawRemainingEl.value = "₹0";
+        await loadReportsAndDropdown();
+        openModal("Withdrawal Saved Successfully");
+      } finally {
+        submitWithdrawBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("resetWithdrawBtn").addEventListener("click", () => {
+      document.getElementById("withdrawForm").reset();
+      withdrawRemainingEl.value = "₹0";
+    });
+
+    if (session) {
+      await loadReportsAndDropdown();
+      setActiveView(HASH_TO_VIEW[window.location.hash] || "homeView");
+    }
+  </script>
+</body>
+
+</html>
